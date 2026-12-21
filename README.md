@@ -1,35 +1,44 @@
 # SentinelOps — IT Change Risk & Operations Intelligence
 
-![ServiceNow](https://img.shields.io/badge/Platform-ServiceNow-293E40?style=for-the-badge&logo=servicenow)
-![JavaScript](https://img.shields.io/badge/Language-JavaScript-yellow?style=for-the-badge&logo=javascript)
-![Flow Designer](https://img.shields.io/badge/Automation-Flow%20Designer-0066CC?style=for-the-badge)
-![ATF](https://img.shields.io/badge/Testing-Automated%20Test%20Framework-5B8C5A?style=for-the-badge)
+![ServiceNow](https://img.shields.io/badge/Platform-ServiceNow-81B5A1?logo=servicenow&logoColor=white)
+![JavaScript](https://img.shields.io/badge/Language-JavaScript-yellow?logo=javascript)
+![Flow Designer](https://img.shields.io/badge/Automation-Flow%20Designer-blue)
+![ATF](https://img.shields.io/badge/Testing-Automated%20Test%20Framework-green)
 
-**SentinelOps** é uma aplicação desenvolvida na plataforma ServiceNow para análise automatizada de riscos em mudanças de TI (*Change Management*).
+## Sobre o projeto
 
-O projeto centraliza informações de mudanças, avalia fatores de risco, identifica conflitos de agendamento, analisa dependências e aplica um Quality Gate para apoiar decisões operacionais.
+O **SentinelOps** é uma aplicação desenvolvida na plataforma ServiceNow com o objetivo de automatizar a avaliação de riscos em mudanças de TI (*Change Management*).
 
-O objetivo é demonstrar, na prática, o desenvolvimento de aplicações customizadas utilizando JavaScript, Script Includes, Flow Designer, tabelas customizadas e Automated Test Framework (ATF).
+A solução analisa informações de cada mudança, identifica possíveis fatores de risco, verifica a existência de planos de rollback, detecta conflitos de agendamento e considera dependências relacionadas à infraestrutura e aos serviços.
 
----
+Com base nessas informações, o sistema calcula uma pontuação de risco e determina se a mudança atende aos critérios definidos pelo Quality Gate.
 
-## Objetivos do projeto
+O projeto foi desenvolvido como uma iniciativa prática de aplicação de conhecimentos em desenvolvimento ServiceNow, JavaScript, automação de processos e testes automatizados.
 
-- Automatizar a avaliação de riscos de mudanças.
-- Identificar fatores que podem comprometer uma implantação.
-- Validar a existência de planos de rollback.
-- Detectar conflitos de agendamento.
-- Avaliar dependências relacionadas às mudanças.
-- Registrar o histórico das avaliações.
-- Aplicar critérios de aprovação por meio de Quality Gate.
+## Como funciona
 
-## Funcionalidades
+O processo começa quando um registro de mudança é criado na aplicação.
 
-### 1. Risk Engine
+A partir desse evento, o Flow Designer executa automaticamente a Action responsável por acionar o mecanismo de avaliação de riscos.
 
-Motor central de análise de riscos que processa as informações da mudança e calcula uma pontuação de risco.
+O Risk Engine reúne os dados da mudança e utiliza os componentes da aplicação para realizar as validações necessárias. Ao final, atualiza o registro original e gera um histórico da avaliação realizada.
 
-Classificação utilizada:
+O resultado permite identificar o nível de risco da mudança e verificar se ela está apta a seguir pelo processo definido.
+
+## Principais funcionalidades
+
+- **Risk Assessment:** cálculo automatizado da pontuação e classificação de risco.
+- **Risk Factors:** avaliação de fatores configuráveis que influenciam o resultado.
+- **Rollback Guardian:** validação da existência de um plano de rollback.
+- **Collision Detector:** identificação de conflitos entre períodos de mudanças.
+- **Dependency Analyzer:** análise de dependências e seus níveis de criticidade.
+- **Quality Gate:** validação das condições necessárias para aprovação da mudança.
+- **Assessment History:** armazenamento do histórico de avaliações, incluindo pontuação anterior e atual.
+- **Automated Execution:** integração com Flow Designer para execução automática do processo.
+
+### Classificação de risco
+
+O SentinelOps utiliza quatro níveis de classificação:
 
 | Pontuação | Nível |
 |---|---|
@@ -38,55 +47,113 @@ Classificação utilizada:
 | 60–79 | High |
 | 80–100 | Critical |
 
-A pontuação considera fatores configuráveis e riscos relacionados às dependências.
+O Quality Gate pode retornar os seguintes resultados:
 
-### 2. Rollback Guardian
-
-Valida a existência do plano de rollback da mudança e informa se a condição foi atendida.
-
-### 3. Collision Detector
-
-Analisa os períodos planejados das mudanças e identifica possíveis sobreposições de agendamento.
-
-### 4. Dependency Analyzer
-
-Analisa as dependências relacionadas à mudança, considerando criticidade e situação operacional.
-
-### 5. Quality Gate
-
-Consolida as validações realizadas pelo mecanismo de risco.
-
-- **Passed:** validações atendidas.
+- **Passed:** todas as validações foram atendidas.
 - **Blocked:** existem condições que impedem a aprovação.
-- **Review Required:** situação que exige análise adicional.
+- **Review Required:** a mudança necessita de análise adicional.
 
-### 6. Assessment History
+## Arquitetura e tecnologias
 
-Registra o histórico das avaliações, incluindo pontuação atual, pontuação anterior, classificação e identificação da avaliação.
-
-### 7. Flow Designer Integration
-
-Integra o mecanismo de risco ao Flow Designer, permitindo executar automaticamente a avaliação quando um novo Change Request é criado.
-
----
-
-## Arquitetura técnica
-
-O projeto utiliza componentes customizados dentro de uma aplicação com escopo próprio na plataforma ServiceNow.
+A aplicação foi organizada em componentes independentes para facilitar a manutenção, reutilização e evolução das regras de negócio.
 
 | Componente | Responsabilidade |
 |---|---|
-| SentinelOpsRiskEngine | Cálculo e consolidação dos riscos |
-| SentinelOpsRollbackGuardian | Validação do plano de rollback |
-| SentinelOpsCollisionDetector | Detecção de conflitos de agendamento |
-| SentinelOpsDependencyAnalyzer | Análise de dependências |
-| Flow Designer | Automação da execução |
-| Automated Test Framework | Validação automatizada |
+| SentinelOpsRiskEngine | Orquestra a avaliação de riscos |
+| SentinelOpsRollbackGuardian | Valida o plano de rollback |
+| SentinelOpsCollisionDetector | Identifica conflitos de agendamento |
+| SentinelOpsDependencyAnalyzer | Analisa dependências |
+| Flow Designer | Automatiza a execução do processo |
+| Automated Test Framework | Executa os testes automatizados |
 
-### Estrutura do repositório
+**Tecnologias utilizadas:**
+
+- ServiceNow Platform
+- JavaScript
+- Script Includes
+- Flow Designer
+- Automated Test Framework (ATF)
+- Custom Tables
+- Business Rules e lógica de aplicação
+
+## Dashboard e evidências
+
+O projeto possui um dashboard para visualização dos indicadores relacionados às mudanças, distribuição dos níveis de risco, resultados do Quality Gate e informações sobre dependências.
+
+### Dashboard
+
+![SentinelOps Dashboard](docs/images/SentinelOps-Dashboard.png)
+
+### Avaliação de risco
+
+![SentinelOps Risk Assessment](docs/images/SentinelOps-Risk-Assessment.png)
+
+### Resultados dos testes automatizados
+
+![SentinelOps ATF Results](docs/images/SentinelOps%20-%20Atf%20-%20results.png)
+
+## Testes automatizados
+
+O SentinelOps conta com uma suíte de testes desenvolvida utilizando o Automated Test Framework (ATF).
+
+Foram implementados cinco testes para validar os principais componentes da aplicação:
+
+1. Risk Engine Validation
+2. Rollback Guardian Validation
+3. Collision Detector Validation
+4. Dependency Analyzer Validation
+5. Quality Gate Integration Validation
+
+**Resultado:** os cinco testes foram executados com sucesso na suíte automatizada.
+
+Essa estrutura permite validar regras de negócio e integrações entre componentes, contribuindo para a confiabilidade da aplicação.
+
+## Estrutura do repositório
 
 ```text
 SentinelOps/
 │
 ├── scripts/
-│   ├── SentinelOps
+│   ├── SentinelOpsRiskEngine.js
+│   ├── SentinelOpsDependencyAnalyzer.js
+│   ├── SentinelOpsRollbackGuardian.js
+│   ├── SentinelOpsCollisionDetector.js
+│   └── SentinelOpsFlowAction.js
+│
+├── tests/
+│   ├── ATF_RiskEngineValidation.js
+│   ├── ATF_RollbackGuardianValidation.js
+│   ├── ATF_CollisionDetectorValidation.js
+│   ├── ATF_DependencyAnalyzerValidation.js
+│   └── ATF_QualityGateIntegrationValidation.js
+│
+├── docs/
+│   ├── images/
+│   ├── ARQUITETURA.md
+│   ├── FUNCIONALIDADES.md
+│   ├── INSTALACAO.md
+│   └── TESTES.md
+│
+└── README.md
+```
+
+## Documentação
+
+A documentação técnica do projeto está disponível nos seguintes arquivos:
+
+- [Arquitetura](docs/ARQUITETURA.md)
+- [Funcionalidades](docs/FUNCIONALIDADES.md)
+- [Instalação](docs/INSTALACAO.md)
+- [Testes](docs/TESTES.md)
+
+## Objetivo de desenvolvimento
+
+O SentinelOps foi desenvolvido para consolidar conhecimentos práticos em desenvolvimento na plataforma ServiceNow, com foco em construção de aplicações, lógica de negócio, automação de processos, integração entre componentes e qualidade de software.
+
+O projeto representa uma experiência prática de desenvolvimento e evolução contínua, com foco em soluções aplicáveis ao contexto de operações e gestão de mudanças de TI.
+
+---
+
+**Desenvolvido por Gabriel Souza**
+
+ServiceNow Developer | CSA | CAD | JavaScript | Flow Designer | ITIL
