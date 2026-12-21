@@ -56,8 +56,6 @@ Analisa as dependências relacionadas à mudança, considerando criticidade e si
 
 Consolida as validações realizadas pelo mecanismo de risco.
 
-O resultado pode indicar:
-
 - **Passed:** validações atendidas.
 - **Blocked:** existem condições que impedem a aprovação.
 - **Review Required:** situação que exige análise adicional.
@@ -104,6 +102,12 @@ SentinelOps/
 │   ├── ATF_DependencyAnalyzerValidation.js
 │   └── ATF_QualityGateIntegrationValidation.js
 │
+├── docs/
+│   └── images/
+│       ├── sentinelops-dashboard.png
+│       ├── sentinelops-atf-results.png
+│       └── sentinelops-risk-assessment.png
+│
 ├── ARQUITETURA.md
 ├── FUNCIONALIDADES.md
 ├── INSTALACAO.md
@@ -111,60 +115,30 @@ SentinelOps/
 └── README.md
 ```
 
-## Testes automatizados — ATF
+---
 
-O projeto possui uma suíte com cinco testes automatizados:
+## Evidências do projeto
 
-1. Risk Engine Validation
-2. Rollback Guardian Validation
-3. Collision Detector Validation
-4. Dependency Analyzer Validation
-5. Quality Gate Integration Validation
+### Dashboard SentinelOps
 
-Os testes foram executados por meio do Automated Test Framework (ATF), com resultados satisfatórios na suíte.
+Dashboard com visualizações de mudanças por nível de risco, distribuição do Quality Gate e indicadores de dependências.
 
-Os scripts disponibilizados neste repositório servem como referência técnica. Identificadores de registros da instância devem ser configurados no ambiente de destino.
+![Dashboard SentinelOps](docs/images/sentinelops-dashboard.png)
 
-## Dashboard
+### Testes automatizados — ATF
 
-O SentinelOps possui um dashboard com visualizações para acompanhamento de:
+Suíte composta por cinco testes automatizados, executados e validados com sucesso.
 
-- Mudanças por nível de risco.
-- Distribuição dos resultados do Quality Gate.
-- Situação das dependências.
-- Criticidade das dependências.
+![Resultados dos testes ATF](docs/images/sentinelops-atf-results.png)
 
-## Tecnologias e conhecimentos aplicados
+### Avaliação de risco
 
-- ServiceNow Platform
-- JavaScript
-- Script Includes
-- Custom Tables
-- Flow Designer
-- Automated Test Framework (ATF)
-- Change Management
-- Risk Assessment
-- Quality Gate
-- Dashboard e relatórios
-- Testes e validação de regras de negócio
+Exemplo de avaliação real com pontuação 45, classificação Medium e Quality Gate Passed.
 
-## Documentação
-
-Consulte os documentos para conhecer os detalhes do projeto:
-
-- [Arquitetura](ARQUITETURA.md)
-- [Funcionalidades](FUNCIONALIDADES.md)
-- [Instalação](INSTALACAO.md)
-- [Testes](TESTES.md)
-
-## Objetivo profissional
-
-Este projeto foi desenvolvido como parte do meu aprendizado prático e evolução na plataforma ServiceNow, com foco em desenvolvimento de aplicações, automação de processos, lógica de negócio e testes automatizados.
-
-O SentinelOps representa a aplicação prática dos conhecimentos adquiridos em ServiceNow, JavaScript, Flow Designer e ATF.
+![Risk Assessment](docs/images/sentinelops-risk-assessment.png)
 
 ---
 
-**Desenvolvido por Gabriel Souza**
+## Testes automatizados — ATF
 
-[GitHub — gstecnologiamodo-cyber](https://github.com/gstecnologiamodo-cyber)
+O projeto possui uma suíte com cinco testes automat
